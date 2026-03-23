@@ -1,4 +1,4 @@
-# MapleStory Match Cards Mini Game
+# MapleStory Match Cards
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
