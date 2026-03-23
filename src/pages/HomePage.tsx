@@ -16,13 +16,13 @@ const HomePage: React.FC = () => {
 
   return (
     <MapleWindow>
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-10 min-w-80 md:min-w-96">
         {/* Game Options */}
         <div className="flex flex-col gap-4">
           <div
             className={cn(
-              "flex items-end gap-4 bg-blue-200 p-2 border-solid border-2 border-blue-200",
-              mode === MODE.SINGLE && "border-solid border-2 border-maple-600"
+              "flex items-end gap-4 bg-blue-200 p-2 border-solid border-2 border-blue-200 cursor-pointer hover:brightness-95 transition",
+              mode === MODE.SINGLE && "border-maple-600 bg-blue-100"
             )}
             onClick={() => setMode(MODE.SINGLE)}
             data-testid="single-mode"
@@ -39,8 +39,8 @@ const HomePage: React.FC = () => {
           </div>
           <div
             className={cn(
-              "flex items-end gap-4 bg-blue-200 p-2 border-solid border-2 border-blue-200",
-              mode === MODE.MULTI && "border-solid border-2 border-maple-600"
+              "flex items-end gap-4 bg-blue-200 p-2 border-solid border-2 border-blue-200 cursor-pointer hover:brightness-95 transition",
+              mode === MODE.MULTI && "border-maple-600 bg-blue-100"
             )}
             onClick={() => setMode(MODE.MULTI)}
             data-testid="multi-mode"
