@@ -17,6 +17,7 @@ lerna-debug.log*
 
 # Environment & local config
 *.local
+*.local.json
 .env
 .env.*
 
