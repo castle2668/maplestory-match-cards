@@ -17,7 +17,7 @@ const MapleButton: React.FC<MapleButtonProps> = (props) => {
   return (
     <Button
       className={cn(
-        "bg-orange-500 hover:bg-orange-600 border-black border-2 text-lg h-auto py-0 px-2 font-sans",
+        "bg-orange-500 hover:bg-orange-600 border-black border-2 text-lg h-auto py-1 px-4 font-sans",
         disabled &&
           "bg-gray-500 hover:bg-gray-500 text-gray-300 cursor-not-allowed",
         size === "sm" && "text-sm",

@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 
 import CoverImage from "../assets/images/cover.png";
 import { Card } from "../interfaces";
-import { playClickSound } from "../utils/sounds";
 
 export interface SimpleCardProps {
   card: Card;
@@ -23,7 +22,6 @@ const SimpleCard: React.FC<SimpleCardProps> = ({
 }) => {
   const handleClick = () => {
     if (!disabled) {
-      playClickSound();
       handleChoice(card);
     }
   };

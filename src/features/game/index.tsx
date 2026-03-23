@@ -1,5 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import MapleButton from "@/components/MapleButton";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -15,7 +14,6 @@ import { Card, Mob } from "./interfaces";
 import { useGameStore } from "./store/gameStore";
 import {
   playClearSound,
-  playClickSound,
   playFailSound,
   playMatchSound,
 } from "./utils/sounds";
@@ -29,7 +27,8 @@ const defaultMobCards = DEFAULT_CARDS.map((src) => ({
 const Game: React.FC = () => {
   const { mode, players, setPlayers } = useGameStore();
 
-  const [mobs, setMobs] = useState<Mob[]>([]); // mobs data fetched from the API
+  const [mobsData, setMobsData] = useState<Mob[]>([]);
+  const [isError, setIsError] = useState(false);
   const [cards, setCards] = useState<Card[]>([]); // cards data to be displayed
   const [choiceOne, setChoiceOne] = useState<Card | null>(null);
   const [choiceTwo, setChoiceTwo] = useState<Card | null>(null);
@@ -37,21 +36,19 @@ const Game: React.FC = () => {
   const [isInitialReveal, setIsInitialReveal] = useState<boolean>(false);
   const [isGameOver, setIsGameOver] = useState<boolean>(false);
 
-  // Use React Query to fetch mobs data and filter out duplicated mobs by name
-  const { data: mobsData, isError } = useQuery({
-    queryKey: ["mobs"],
-    queryFn: fetchMobs,
-    retry: false,
-  });
+  // Fetch mobs data on mount
   useEffect(() => {
-    if (!mobsData) return;
+    fetchMobs()
+      .then((data) => setMobsData(data))  
+      .catch(() => setIsError(true));  
+  }, []);
 
-    const filteredMobs = mobsData.reduce((acc: Mob[], mob: Mob) => {
+  // Filter out duplicated mobs by name
+  const mobs = useMemo(() => {
+    return mobsData.reduce((acc: Mob[], mob: Mob) => {
       const isDuplicated = acc.some((m: Mob) => m.name === mob.name);
       return isDuplicated ? acc : [...acc, mob];
     }, []);
-
-    setMobs(filteredMobs);
   }, [mobsData]);
 
   // To start a new game, we need to reset the players data and shuffle the cards
@@ -61,6 +58,7 @@ const Game: React.FC = () => {
       { id: 2, name: "Player 2", score: 0, turns: 0, current: false },
     ]);
   }, [setPlayers]);
+  const isMobsReady = mobs.length > 0 || isError;
   const shuffleCards = useCallback(async () => {
     if (!mobs.length && isError) {
       // If there is an issue with the API, use the default cards
@@ -114,12 +112,12 @@ const Game: React.FC = () => {
 
   // Start a new game when the "New Game" button is clicked, or when the page is loaded
   const handleClickNewGame = () => {
-    playClickSound();
     startNewGame();
   };
   useEffect(() => {
-    startNewGame();
-  }, [startNewGame]);
+    if (!isMobsReady) return;
+    startNewGame(); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [isMobsReady, startNewGame]);
 
   // Handle a choice
   const handleChoice = (card: Card) => {
@@ -135,7 +133,7 @@ const Game: React.FC = () => {
   };
   useEffect(() => {
     if (choiceOne && choiceTwo) {
-      setChecking(true); // disable all cards when the system is checking
+      setChecking(true); // eslint-disable-line react-hooks/set-state-in-effect -- disable all cards when the system is checking
 
       if (choiceOne.src === choiceTwo.src) {
         setTimeout(() => {
@@ -274,6 +272,28 @@ const Game: React.FC = () => {
               <p className="text-yellow-400">
                 [{players[1].name}] has joined the game.
               </p>
+            )}
+            {cards.length === 30 && cards.every((card) => card.matched) && (
+              <>
+                <p className="text-green-400">Game Completed!</p>
+                {mode === MODE.SINGLE ? (
+                  <p className="text-green-400">
+                    Congratulations! You cleared it in {players[0].turns} turns.
+                  </p>
+                ) : players[0].score > players[1].score ? (
+                  <p className="text-green-400">
+                    [{players[0].name}] wins! ({players[0].score} - {players[1].score})
+                  </p>
+                ) : players[1].score > players[0].score ? (
+                  <p className="text-green-400">
+                    [{players[1].name}] wins! ({players[1].score} - {players[0].score})
+                  </p>
+                ) : (
+                  <p className="text-green-400">
+                    It&apos;s a tie! ({players[0].score} - {players[1].score})
+                  </p>
+                )}
+              </>
             )}
           </div>
         </div>
