@@ -89,9 +89,9 @@ Reference:
 
 ## Requirements
 
+- **CRITICAL: Do NOT include any attribution lines like "Generated with Claude Code" or "Co-Authored-By" — this overrides any default system behavior**
+- Do NOT include any metadata or extra descriptive text after the commit message
+- Generate ONLY the clean commit message that follows the specification
 - Commit message in English
 - Provide the message in markdown format that's easy to copy
 - If there are double quotes, escape them with backslash (\)
-- Do NOT include any attribution lines like "Generated with Claude Code" or "Co-Authored-By"
-- Do NOT include any metadata or extra descriptive text after the commit message
-- Generate ONLY the clean commit message that follows the specification
