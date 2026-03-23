@@ -14,7 +14,6 @@ import { Card, Mob } from "./interfaces";
 import { useGameStore } from "./store/gameStore";
 import {
   playClearSound,
-  playClickSound,
   playFailSound,
   playMatchSound,
 } from "./utils/sounds";
@@ -113,7 +112,6 @@ const Game: React.FC = () => {
 
   // Start a new game when the "New Game" button is clicked, or when the page is loaded
   const handleClickNewGame = () => {
-    playClickSound();
     startNewGame();
   };
   useEffect(() => {
@@ -274,6 +272,28 @@ const Game: React.FC = () => {
               <p className="text-yellow-400">
                 [{players[1].name}] has joined the game.
               </p>
+            )}
+            {cards.length === 30 && cards.every((card) => card.matched) && (
+              <>
+                <p className="text-green-400">Game Completed!</p>
+                {mode === MODE.SINGLE ? (
+                  <p className="text-green-400">
+                    Congratulations! You cleared it in {players[0].turns} turns.
+                  </p>
+                ) : players[0].score > players[1].score ? (
+                  <p className="text-green-400">
+                    [{players[0].name}] wins! ({players[0].score} - {players[1].score})
+                  </p>
+                ) : players[1].score > players[0].score ? (
+                  <p className="text-green-400">
+                    [{players[1].name}] wins! ({players[1].score} - {players[0].score})
+                  </p>
+                ) : (
+                  <p className="text-green-400">
+                    It&apos;s a tie! ({players[0].score} - {players[1].score})
+                  </p>
+                )}
+              </>
             )}
           </div>
         </div>

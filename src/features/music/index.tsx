@@ -13,7 +13,7 @@ const Music: React.FC = () => {
   }, [autoPlay]);
 
   return (
-    <audio ref={audio} autoPlay loop>
+    <audio ref={audio} loop>
       <source src="/music/when-the-morning-comes.mp3" type="audio/mpeg" />
     </audio>
   );
